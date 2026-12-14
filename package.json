@@ -1,0 +1,11 @@
+{
+  "name": "service-dashboard",
+  "version": "1.0.0",
+  "description": "Morning dashboard for an operations lead: 30 days of usage for 8 services.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=18" }
+}

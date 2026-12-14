@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service morning check</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Service morning check</h1>
+    <p class="sub" id="subtitle">Loading…</p>
+  </div>
+  <button id="dq-btn" class="ghost" aria-expanded="false" aria-controls="dq-panel">Data notes <span id="dq-count" class="badge">0</span></button>
+</header>
+
+<section id="dq-panel" class="panel" hidden></section>
+
+<section class="filters" aria-label="Filters">
+  <label>Service
+    <select id="f-service"><option value="all">All services</option></select>
+  </label>
+  <label>From <input type="date" id="f-from"></label>
+  <label>To <input type="date" id="f-to"></label>
+  <label>Search <input type="search" id="f-q" placeholder="service or region"></label>
+  <button id="f-reset" class="ghost">Reset</button>
+</section>
+
+<div id="error" class="error" role="alert" hidden></div>
+
+<section aria-labelledby="att-h">
+  <h2 id="att-h">Needs a look</h2>
+  <p class="hint">Last 7 days of data vs the 7 days before, regardless of the date filter.</p>
+  <div id="attention" class="cards"></div>
+</section>
+
+<section aria-label="Key numbers" class="kpis" id="kpis"></section>
+
+<section class="chart-wrap">
+  <div class="chart-head">
+    <h2 id="chart-title">Daily trend</h2>
+    <div class="tabs" role="tablist" id="metric-tabs">
+      <button role="tab" data-m="errorRate" aria-selected="true">Error rate</button>
+      <button role="tab" data-m="p95" aria-selected="false">p95 latency</button>
+      <button role="tab" data-m="cost" aria-selected="false">Spend</button>
+    </div>
+  </div>
+  <div id="chart" class="chart"></div>
+  <p class="hint" id="chart-note"></p>
+</section>
+
+<section>
+  <h2>Services</h2>
+  <p class="hint">Click a row to focus on that service. Click a column header to sort.</p>
+  <div class="table-scroll">
+    <table id="tbl">
+      <thead><tr>
+        <th data-k="service">Service</th><th data-k="region">Region</th>
+        <th data-k="requests" class="num">Requests</th>
+        <th data-k="errorRate" class="num">Error rate</th>
+        <th data-k="trend" class="num">Error rate, last 7d vs prior 7d</th>
+        <th data-k="p95" class="num">p95 (avg)</th>
+        <th data-k="cost" class="num">Spend</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<div id="tip" class="tip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
